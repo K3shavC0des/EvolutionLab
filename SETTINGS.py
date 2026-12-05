@@ -1,0 +1,5 @@
+SCREEN_X = 1280
+SCREEN_Y = 720
+PLAYER_SPEED = 50
+CHANGE_SPEED = 50
+CHANGE_INTERVAL = 1.0  # Seconds between direction changes
