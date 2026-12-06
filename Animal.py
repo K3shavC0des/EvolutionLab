@@ -1,39 +1,43 @@
+from itertools import count
 from pathlib import Path
 
-import numpy
+import random
 import pygame
-import time
 from SETTINGS import *
 
 class Animal:
     instances = []
+    _name_numbers = count(1)
     _base_image = pygame.image.load(Path(__file__).parent / 'assets' / 'animal.png')
 
     def __init__(
         self,
         alive: bool = True,
-        name: str = "",
-        health: int = 100,
-        speed: int = PLAYER_SPEED,
-        energy: int = 100,
+        name: str | None = None,
+        health: int = INITIAL_ANIMAL_HEALTH,
+        speed: int = ANIMAL_SPEED,
+        energy: int = INITIAL_ANIMAL_ENERGY,
         position: tuple = (0, 0),
-        radius: int = 25,
-        showDirection: bool = False,
-        movement_mode: str = "orthogonal"
+        radius: int = ANIMAL_RADIUS,
+        show_direction: bool = False,
+        movement_mode: str = DEFAULT_MOVEMENT_MODE
     ):
         self.alive = alive
-        self.name = name
+        self.name = f"Animal {next(Animal._name_numbers)}" if name is None else name
         self.health = health
         self.speed = speed
         self.energy = energy
         self.radius = radius
         self.image = None
         self._image_radius = None
-        self.movement_direction = numpy.random.uniform(-20, 20, size=2)
+        self.movement_direction = pygame.Vector2(
+            random.uniform(-20, 20),
+            random.uniform(-20, 20),
+        )
         self.turn_amount = 0
-        self.direction_timer = CHANGE_INTERVAL
-        self.position = numpy.array(position, dtype=float)
-        self.showDirection = showDirection
+        self.direction_timer = MOVEMENT_CHANGE_INTERVAL
+        self.position = pygame.Vector2(position[0], position[1])
+        self.show_direction = show_direction
         self.movement_mode = movement_mode
     
         
@@ -49,12 +53,11 @@ class Animal:
 
     @property
     def x(self):
-        return self.position[0]
+        return self.position.x
 
     @property
     def y(self):
-        return self.position[1]
-
+        return self.position.y
     
     def draw(self, screen):
         if self.alive:
@@ -75,7 +78,7 @@ class Animal:
             rect = self.image.get_rect(center=(round(self.x), round(self.y)))
             screen.blit(self.image, rect)
 
-            if self.showDirection:
+            if self.show_direction:
                 starting_point = self.position
                 ending_point = starting_point + self.movement_direction * self.speed
                 if self.movement_mode == "orthogonal": pygame.draw.aaline(screen, "blue", starting_point, ending_point)
@@ -84,29 +87,30 @@ class Animal:
     def kill(self):
         self.health = 0
         self.alive = False
+        self.instances.remove(self)
 
     def set_position(self, position):
-        self.position = numpy.array(position, dtype=float)
+        self.position = pygame.Vector2(position[0], position[1])
 
     def change_position(self, change_vector):
-        new_position = numpy.add(self.position, change_vector)
+        new_position = self.position + pygame.Vector2(change_vector[0], change_vector[1])
 
         # Repeat the offset checks if a step crosses the map more than once.
-        while new_position[0] < 0 or new_position[0] >= SCREEN_X:
-            x_offset = SCREEN_X - new_position[0]
+        while new_position.x < 0 or new_position.x >= SCREEN_X:
+            x_offset = SCREEN_X - new_position.x
 
-            if new_position[0] < 0:
-                new_position[0] = SCREEN_X + new_position[0]
+            if new_position.x < 0:
+                new_position.x = SCREEN_X + new_position.x
             else:
-                new_position[0] = -x_offset
+                new_position.x = -x_offset
 
-        while new_position[1] < 0 or new_position[1] >= SCREEN_Y:
-            y_offset = SCREEN_Y - new_position[1]
+        while new_position.y < 0 or new_position.y >= SCREEN_Y:
+            y_offset = SCREEN_Y - new_position.y
 
-            if new_position[1] < 0:
-                new_position[1] = SCREEN_Y + new_position[1]
+            if new_position.y < 0:
+                new_position.y = SCREEN_Y + new_position.y
             else:
-                new_position[1] = -y_offset
+                new_position.y = -y_offset
 
         self.position = new_position
 
@@ -119,19 +123,25 @@ class Animal:
         if self.health <= 0:
             self.kill()
 
-    def change_energy(self, amount):
+    def change_energy(self, amount, screen=None):
         self.energy += amount
 
         if self.energy > 100:
-            self.energy = 100
+            self.energy = 50
+            if screen:
+                Animal(position=ANIMAL_SPAWN_POINT, show_direction=SHOW_DIRECTION_ON_START)
 
         if self.energy < 0:
             self.energy = 0
+            self.kill()
 
     def change_speed(self, amount):
         self.speed += amount
 
+    def remove(self):
+        self.instances.remove(self)
 
+    def print_stats(self):
+        print(f"{self.name}, Energy: {self.energy}")
 
-        
 

@@ -1,8 +1,26 @@
+# Window
 SCREEN_X = 1280
 SCREEN_Y = 720
-PLAYER_SPEED = 50
+FPS = 60
+
+# Initial population
+INITIAL_ANIMAL_COUNT = 2
+ANIMAL_SPAWN_POINT = (SCREEN_X / 2, SCREEN_Y / 2)
+SHOW_DIRECTION_ON_START = True
+
+# Animal defaults
+INITIAL_ANIMAL_HEALTH = 100
+INITIAL_ANIMAL_ENERGY = 100
+ANIMAL_RADIUS = 25  # Pixels
+ANIMAL_SPEED = 100  # Pixels per second
+ENERGY_DRAIN_PER_SECOND = 5
+
+# Movement
+DEFAULT_MOVEMENT_MODE = "orthogonal"
 CHANGE_SPEED = 50
-CHANGE_INTERVAL = 1.0  # Seconds between direction changes
-FOOD_SIZE = 16  # Food radius in pixels
-INITIAL_FOOD = 50
-INTITAL_PLAYERS = 50
+MOVEMENT_CHANGE_INTERVAL = 1.0  # Seconds between direction changes
+
+# Food
+INITIAL_FOOD_COUNT = 1
+FOOD_RADIUS = 16  # Radius in pixels
+FOOD_NUTRITION = 500

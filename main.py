@@ -1,10 +1,9 @@
 import pygame
-import numpy
 from SETTINGS import *
 from Animal import Animal
 from Food import Food
 from Background import create_background
-from RandomMovement import RandomMovement
+from Movement import move_animals_randomly
 
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_X, SCREEN_Y))
@@ -12,21 +11,22 @@ clock = pygame.time.Clock()
 running = True
 
 background = create_background(SCREEN_X, SCREEN_Y)
-spawn_point = (SCREEN_X / 2, SCREEN_Y / 2)
+spawn_point = ANIMAL_SPAWN_POINT
+animals = Animal.instances
+food_items = Food.instances
+# Spawn animals
 
-#Spawning players
-for i in range(INTITAL_PLAYERS):
-    Animal(name=i, position=(spawn_point), showDirection=True, movement_mode="orthogonal")
+for _ in range(INITIAL_ANIMAL_COUNT):
+    Animal(position=spawn_point, show_direction=SHOW_DIRECTION_ON_START)
 
 #Spawning Food
-for i in range(INITIAL_FOOD):
-    Food()
-    print(Food.instances)
+for i in range(INITIAL_FOOD_COUNT):
+    Food(position=ANIMAL_SPAWN_POINT)
 
 while running:
-    player_list = Animal.instances
-    food_list = Food.instances 
-    dt = clock.tick(60) / 1000
+    animals = Animal.instances
+    food_items = Food.instances
+    dt = clock.tick(FPS) / 1000
 
     #keybinds
     for event in pygame.event.get():
@@ -36,22 +36,33 @@ while running:
         if event.type == pygame.KEYDOWN:
             #enable/disable direction
             if event.key == pygame.K_w:
-                for player in player_list:
-                    if player.showDirection: player.showDirection = False
-                    elif not player.showDirection: player.showDirection = True    
+                for animal in animals:
+                    if animal.show_direction: animal.show_direction = False
+                    elif not animal.show_direction: animal.show_direction = True
 
 
-    #Random player movement
-    RandomMovement(player_list=player_list, dt=dt)
-    
+    #Random animal movement
+    move_animals_randomly(animals=animals, dt=dt)
+
     #Layer 0
     screen.blit(background, (0, 0)) 
     #Layer 1
-    for food in food_list:
-        food.place(screen)
+    for food in food_items:
+        food.draw(screen)
     #Layer 2
-    for player in player_list:
-        player.draw(screen)
+    for animal in animals:
+        animal.draw(screen)
+        animal.print_stats()
+        for food in food_items.copy():
+            animal_position = pygame.Vector2(animal.x, animal.y)
+            food_position = pygame.Vector2(food.x, food.y)
+
+            distance = animal_position.distance_to(food_position)
+            if distance <= animal.radius + food.radius:
+                #delete object
+                food.remove()
+                #add energy
+                animal.change_energy(food.nutrition_value, screen=screen)
 
     
     pygame.display.flip()

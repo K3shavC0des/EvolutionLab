@@ -63,3 +63,33 @@ ChatGPT converted the animal and background to PNG assets and updated rendering 
 > then do a ai usage entry talking about what we discuseed
 
 Discussed Animal instances, vector normalization, smooth orthogonal turning, map wrapping, direction lines, and W-key toggles. ChatGPT explained concepts, helped revise and test code, and split and pushed Git commits. I shared revised code for feedback; ChatGPT performed the runtime checks.
+
+## 2026-12-06 | Survival, naming, and next milestones
+
+**Prompt excerpts**
+
+> what do i need to work on next
+
+> please just add varibales for the init values for whatever u think in the settings and organize it
+
+> i only have 5 days to finsih this what should i get done today?
+
+> can you please help me fix this:
+
+> ok i did 1 and 2, how do i do 3
+
+> ok thanks, but i meant the naming when the animals are spawned
+
+> what about generations? and faster simulations and GUI, i want to be able to have windows for the graphs and currently i don't know how to do that
+
+**AI assistance**
+
+- Reviewed the simulation and advised finishing feeding, energy drain, and starvation before starting food sensing. Suggested three manual checks covering energy gain, two animals sharing a food collision, and starvation.
+- Organized startup defaults in `SETTINGS.py` and wired them into `Animal.py`, `Food.py`, and `main.py`.
+- Fixed the read-only, self-referencing energy property in `Animal.py`. Updated `Movement.py` to avoid removing the same animal twice and to iterate over a copy while animals can die.
+- Standardized names in the Python source. Changed automatic spawn names to use a shared counter in `Animal.py` instead of the number of animals still alive. Explained how both startup animals and newborns take the next number.
+- Explained how to track parent and child generation numbers, run several small simulation updates per frame at higher speeds, and use a separate Matplotlib window for population and generation graphs. These were planning suggestions.
+
+**Use and verification**
+
+The student reported completing feeding and energy drain, then said the survival checks were good. Codex separately ran headless Pygame checks for startup, energy changes, starvation, the direction toggle, feeding, birth, and naming after an animal dies.

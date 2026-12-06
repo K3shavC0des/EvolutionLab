@@ -1,7 +1,6 @@
 from pathlib import Path
 import random
 import pygame
-import numpy 
 from SETTINGS import *
 
 
@@ -13,9 +12,9 @@ class Food:
     instances=[]
     def __init__(
         self,
-        radius: int = FOOD_SIZE,
+        radius: int = FOOD_RADIUS,
         position: tuple = None,
-        nutrition_value: int = 4
+        nutrition_value: int = FOOD_NUTRITION
     ):
         self.radius = radius
         diameter = radius * 2
@@ -24,22 +23,25 @@ class Food:
             diameter = 1
         self.image = pygame.transform.smoothscale(self._base_image, (diameter, diameter))
         if position is None:
-            position = numpy.random.randint(
-                [radius, radius],
-                [SCREEN_X - radius, SCREEN_Y - radius],
+            position = pygame.Vector2(
+                random.randrange(radius, SCREEN_X - radius),
+                random.randrange(radius, SCREEN_Y - radius),
             )
-        self.position = position
+        self.position = pygame.Vector2(position[0], position[1])
         self.nutrition_value = nutrition_value
         self.instances.append(self)
 
     @property
     def x(self):
-        return self.position[0]
+        return self.position.x
     
     @property
     def y(self):
-        return self.position[1] 
+        return self.position.y
 
-    def place(self, screen):
+    def draw(self, screen):
         rect = self.image.get_rect(center=(round(self.x), round(self.y)))
         screen.blit(self.image, rect)
+
+    def remove(self):
+        self.instances.remove(self)
