@@ -40,6 +40,37 @@ def move_animal_randomly(animal, dt):
         animal.kill()
 
 
-def move_animals_randomly(animals, dt):
+def move_randomly(animals, dt):
     for animal in animals.copy():
         move_animal_randomly(animal, dt)
+
+#As of right now this is not efficent at all!! it checks with EVERY food, this could get slow fast
+def find_nearest_food(animal, food_list, vision_range, screen):
+    closest_food = None
+    closest_distance = vision_range
+    for food in food_list:
+        distance = animal.position.distance_to(food.position)
+        if distance < closest_distance:
+            closest_distance = distance
+            closest_food = food
+    return closest_food
+
+def point_at_food(animal, food, dt):
+    orthogonal_heading = food.position - animal.position
+    animal.direction_timer -= dt
+    animal.movement_direction += orthogonal_heading * 0.1 * dt
+    animal.direction_timer = MOVEMENT_CHANGE_INTERVAL
+
+    #normalize the vector
+    length = animal.movement_direction.length()
+    if length > 0:
+        animal.movement_direction.normalize_ip()
+
+    #apply the change
+    animal.change_position(
+        animal.movement_direction * animal.speed * dt
+    )
+
+    animal.change_energy(-ENERGY_DRAIN_PER_SECOND * dt)
+    if animal.alive and animal.energy <= 0:
+        animal.kill()

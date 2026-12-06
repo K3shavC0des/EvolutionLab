@@ -144,4 +144,4 @@ class Animal:
     def print_stats(self):
         print(f"{self.name}, Energy: {self.energy}")
 
-
+    

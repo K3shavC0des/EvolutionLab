@@ -1,9 +1,9 @@
 import pygame
 from SETTINGS import *
-from Animal import Animal
-from Food import Food
-from Background import create_background
-from Movement import move_animals_randomly
+from Animal import *
+from Food import *
+from Background import *
+from Movement import *
 
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_X, SCREEN_Y))
@@ -21,7 +21,7 @@ for _ in range(INITIAL_ANIMAL_COUNT):
 
 #Spawning Food
 for i in range(INITIAL_FOOD_COUNT):
-    Food(position=ANIMAL_SPAWN_POINT)
+    Food()
 
 while running:
     animals = Animal.instances
@@ -41,9 +41,6 @@ while running:
                     elif not animal.show_direction: animal.show_direction = True
 
 
-    #Random animal movement
-    move_animals_randomly(animals=animals, dt=dt)
-
     #Layer 0
     screen.blit(background, (0, 0)) 
     #Layer 1
@@ -51,20 +48,31 @@ while running:
         food.draw(screen)
     #Layer 2
     for animal in animals:
-        animal.draw(screen)
-        animal.print_stats()
+        
+        closest_food = None
+        closest_distance = VISION_RANGE
         for food in food_items.copy():
             animal_position = pygame.Vector2(animal.x, animal.y)
             food_position = pygame.Vector2(food.x, food.y)
 
             distance = animal_position.distance_to(food_position)
+
+            if distance < closest_distance:
+                closest_distance = distance
+                closest_food = food  
+
             if distance <= animal.radius + food.radius:
                 #delete object
                 food.remove()
                 #add energy
                 animal.change_energy(food.nutrition_value, screen=screen)
 
-    
+        if closest_food is not None:
+            pygame.draw.aaline(screen, "red", animal.position, closest_food.position)
+            point_at_food(animal=animal, food=closest_food, dt=dt)
+        else: move_animal_randomly(animal=animal, dt=dt)
+        animal.draw(screen)
+        animal.print_stats()
     pygame.display.flip()
 
 pygame.quit()
