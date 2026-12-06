@@ -93,3 +93,29 @@ Discussed Animal instances, vector normalization, smooth orthogonal turning, map
 **Use and verification**
 
 I added feeding and energy drain. After getting guidance on the three checks, I reported that the survival loop was working. ChatGPT separately ran headless Pygame checks for startup, energy changes, starvation, direction toggling, feeding, birth, and naming after a death.
+
+## 2026-12-06 | Food sensing and steering
+
+**Prompt excerpts**
+
+> what do i do next today?
+
+> ok why is my drawing not working?
+
+> don't give me the code please please just teach me the math
+
+> use like models in the chat to explain, but teach me what a dot product does from a math perspective so i can generalize this, i am in math 112
+
+> i want to do it my way, look at my code and tell me the error
+
+> still not wroking
+
+**AI assistance**
+
+- I asked how to detect the nearest food. ChatGPT suggested comparing distances within the animal's vision range, gave example code for selecting a target and drawing a line to it, and explained why drawing failed when no food was visible.
+- I asked about the math behind steering. ChatGPT explained vector subtraction, the dot product, the 2D cross product, and how `atan2` turns the forward and sideways components into an angle. It made interactive chat models for projection and turn angles.
+- I wrote my own steering logic in `Movement.py` and asked ChatGPT to review it. ChatGPT pointed out that `main.py` was passing the last food checked instead of the closest food, that my steering vector pointed away from the food, and that my timer delayed turns. It explained how to keep my approach of adding a small vector each frame and normalizing afterward.
+
+**Use and verification**
+
+I updated how the simulation selects and follows food and reported that I thought it was working. ChatGPT left the steering code edits to me and separately ran headless checks. The updated simulation started, and in a controlled test an animal facing right turned down toward food and reached eating range.
