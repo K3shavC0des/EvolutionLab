@@ -84,12 +84,12 @@ Discussed Animal instances, vector normalization, smooth orthogonal turning, map
 
 **AI assistance**
 
-- Reviewed the simulation and advised finishing feeding, energy drain, and starvation before starting food sensing. Suggested three manual checks covering energy gain, two animals sharing a food collision, and starvation.
-- Organized startup defaults in `SETTINGS.py` and wired them into `Animal.py`, `Food.py`, and `main.py`.
-- Fixed the read-only, self-referencing energy property in `Animal.py`. Updated `Movement.py` to avoid removing the same animal twice and to iterate over a copy while animals can die.
-- Standardized names in the Python source. Changed automatic spawn names to use a shared counter in `Animal.py` instead of the number of animals still alive. Explained how both startup animals and newborns take the next number.
-- Explained how to track parent and child generation numbers, run several small simulation updates per frame at higher speeds, and use a separate Matplotlib window for population and generation graphs. These were planning suggestions.
+- I asked ChatGPT what to prioritize with five days left. It suggested finishing the survival loop and gave me three checks for feeding, shared food, and starvation.
+- I asked ChatGPT to organize the startup values. It moved defaults into `SETTINGS.py` and updated the code that uses them.
+- I shared the energy traceback. ChatGPT removed the faulty property in `Animal.py` and fixed the movement loop so removing an animal would neither remove it twice nor skip the next one.
+- I asked about naming. ChatGPT cleaned up Python identifiers, then changed the names assigned at spawn to use a shared counter. It explained why the counter gives new animals fresh names after a death.
+- I asked how to add generations, faster simulation, and graph windows. ChatGPT outlined generation numbers, multiple updates per frame, and a separate Matplotlib window.
 
 **Use and verification**
 
-The student reported completing feeding and energy drain, then said the survival checks were good. Codex separately ran headless Pygame checks for startup, energy changes, starvation, the direction toggle, feeding, birth, and naming after an animal dies.
+I added feeding and energy drain. After getting guidance on the three checks, I reported that the survival loop was working. ChatGPT separately ran headless Pygame checks for startup, energy changes, starvation, direction toggling, feeding, birth, and naming after a death.
