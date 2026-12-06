@@ -3,3 +3,6 @@ SCREEN_Y = 720
 PLAYER_SPEED = 50
 CHANGE_SPEED = 50
 CHANGE_INTERVAL = 1.0  # Seconds between direction changes
+FOOD_SIZE = 16  # Food radius in pixels
+INITIAL_FOOD = 50
+INTITAL_PLAYERS = 50

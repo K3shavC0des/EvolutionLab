@@ -6,7 +6,7 @@
 
 > maek the local clone please
 
-**AI assistance** — Codex cloned the empty EvolutionLab repository into `C:/Users/kesha/Projects/EvolutionLab`, outside OneDrive. It checked the repo path, GitHub remote, and local branch status.
+**AI assistance** — ChatGPT cloned the empty EvolutionLab repository into `C:/Users/kesha/Projects/EvolutionLab`, outside OneDrive. It checked the repo path, GitHub remote, and local branch status.
 
 **Use and verification** — Student follow-through not yet documented.
 
@@ -16,7 +16,7 @@
 
 > ok what should I start with creating 
 
-**AI assistance** — Codex suggested starting with a Pygame window and creatures that move, eat, and use energy. It proposed adding reproduction and inherited speed variation afterward, with faster creatures using more energy. This was planning advice.
+**AI assistance** — ChatGPT suggested starting with a Pygame window and creatures that move, eat, and use energy. It proposed adding reproduction and inherited speed variation afterward, with faster creatures using more energy. This was planning advice.
 
 **Use and verification** — Student follow-through not yet documented.
 
@@ -26,7 +26,7 @@
 
 > ok since we have to show AI usage make a skill that takes my prompt and detials and adds it to a pdf or somewher with storage and keep it stored for later 
 
-**AI assistance** — Codex created the `ai-use-log` skill and started this Markdown log with the project's Git setup and simulation planning exchanges.
+**AI assistance** — ChatGPT created the `ai-use-log` skill and started this Markdown log with the project's Git setup and simulation planning exchanges.
 
 **Use and verification** — Student follow-through not yet documented.
 
@@ -36,7 +36,7 @@
 
 > is that ok, please review and tell me what I should ad
 
-**AI assistance** — I wrote the original Animal class and asked Codex to review it. Codex explained bugs, properties, and Pygame methods, and provided suggested code revisions using my existing style.
+**AI assistance** — I wrote the original Animal class and asked ChatGPT to review it. ChatGPT explained bugs, properties, and Pygame methods, and provided suggested code revisions using my existing style.
 
 **Use and verification** — I shared updated versions for feedback. Runtime testing has not been documented.
 
@@ -56,4 +56,10 @@
 
 > to make it more effiecnet can you make this into a picture and then render that instead?
 
-Codex converted the animal and background to PNG assets and updated rendering to use cached images. Codex checked appearance, movement, and resizing. Student follow-through not yet documented.
+ChatGPT converted the animal and background to PNG assets and updated rendering to use cached images. ChatGPT checked appearance, movement, and resizing. Student follow-through not yet documented.
+
+## 2026-12-04 | Movement and debugging discussion
+
+> then do a ai usage entry talking about what we discuseed
+
+Discussed Animal instances, vector normalization, smooth orthogonal turning, map wrapping, direction lines, and W-key toggles. ChatGPT explained concepts, helped revise and test code, and split and pushed Git commits. I shared revised code for feedback; ChatGPT performed the runtime checks.

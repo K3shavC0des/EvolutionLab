@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy
 import pygame
 import time
-from SETTINGS import PLAYER_SPEED, CHANGE_INTERVAL, SCREEN_X, SCREEN_Y
+from SETTINGS import *
 
 class Animal:
     instances = []
@@ -61,7 +61,10 @@ class Animal:
             radius = round(self.radius)
             if self._image_radius != radius:
                 # The PNG was drawn with a body radius of 25 pixels.
-                size = max(1, round(self._base_image.get_width() * radius / 25))
+                size = self._base_image.get_width() * radius / 25
+                size = round(size)
+                if size < 1:
+                    size = 1
                 source_image = self._base_image.copy()
                 # Make the baked-in green shadow transparent before scaling.
                 with pygame.PixelArray(source_image) as pixels:
