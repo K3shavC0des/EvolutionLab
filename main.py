@@ -1,9 +1,9 @@
 import pygame
-from SETTINGS import *
-from Animal import *
-from Food import *
-from Background import *
-from Movement import *
+from settings import *
+from animal import *
+from food import *
+from background import *
+from movement import *
 
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_X, SCREEN_Y))

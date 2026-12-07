@@ -119,3 +119,24 @@ I added feeding and energy drain. After getting guidance on the three checks, I 
 **Use and verification**
 
 I updated how the simulation selects and follows food and reported that I thought it was working. ChatGPT left the steering code edits to me and separately ran headless checks. The updated simulation started, and in a controlled test an animal facing right turned down toward food and reached eating range.
+
+## 2026-12-07 | Neural network, sensor math, and file names
+
+**Prompt excerpts**
+
+> no i want you to make it generalized please
+
+> i want to make it such that I give an array with the indicies correpsoonign to the amoutn of neurons in each layer and hten it createing the neural netowrk for me? is that possible and if it is please tell me how i can do that wihout help
+
+> can you change the names of the files please so it makes more sense then do the ai declerate adn git commmit and tehn tell me what to do again
+
+**AI assistance**
+
+- I asked ChatGPT to explain how to build a forward pass. It gave me example code for looping over layers and helped diagnose input, weight, and bias shape errors. It also explained why uninitialized NumPy arrays caused my tanh calculation to overflow.
+- I wrote a network generator from a list of layer sizes. ChatGPT explained how to calculate the weight and bias shapes and checked my generated networks.
+- I asked about sensing and motion. ChatGPT explained how the dot and 2D cross products measure forward and sideways offsets, made an interactive diagram for the two sideways directions, and suggested mapping the network outputs to a turn rate and speed.
+- At my request, ChatGPT renamed the Python modules to lowercase names such as `neural_network.py` and `movement.py`, updated their imports, and ran a headless startup and forward-pass check after the rename.
+
+**Use and verification**
+
+I reported getting my generator and forward pass working. ChatGPT separately verified the generated shapes and outputs, then rechecked a 4 → 3 → 2 network and the Pygame entry point after renaming the modules. The sensor function is my next step.

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import random
 import pygame
-from SETTINGS import *
+from settings import *
 
 class Animal:
     instances = []

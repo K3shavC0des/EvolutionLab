@@ -1,6 +1,6 @@
 import random
 import pygame
-from SETTINGS import *
+from settings import *
 
 
 def move_animal_randomly(animal, dt):
