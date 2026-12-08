@@ -1,6 +1,6 @@
 from itertools import count
 from pathlib import Path
-
+from neural_network import create_neural_network
 import random
 import pygame
 from settings import *
@@ -20,12 +20,14 @@ class Animal:
         position: tuple = (0, 0),
         radius: int = ANIMAL_RADIUS,
         show_direction: bool = False,
-        movement_mode: str = DEFAULT_MOVEMENT_MODE
+        movement_mode: str = DEFAULT_MOVEMENT_MODE,
+        generation: int = 0
     ):
         self.alive = alive
         self.name = f"Animal {next(Animal._name_numbers)}" if name is None else name
         self.health = health
-        self.speed = speed
+        self.max_speed = speed
+        self.speed = self.max_speed * 0.5  #start the player moving at half speed  
         self.energy = energy
         self.radius = radius
         self.image = None
@@ -39,6 +41,10 @@ class Animal:
         self.position = pygame.Vector2(position[0], position[1])
         self.show_direction = show_direction
         self.movement_mode = movement_mode
+        network = create_neural_network([4,3,3,2])
+        self.weights = network[1]
+        self.biases = network[2]
+        
     
         
 

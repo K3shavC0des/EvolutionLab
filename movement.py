@@ -1,5 +1,6 @@
 import random
 import pygame
+import numpy
 from settings import *
 
 
@@ -74,3 +75,34 @@ def point_at_food(animal, food, dt):
     animal.change_energy(-ENERGY_DRAIN_PER_SECOND * dt)
     if animal.alive and animal.energy <= 0:
         animal.kill()
+
+def get_sensor_inputs(animal, closest_food, vision_range):
+    energy = animal.energy / 100 #we divide it by 100 so we get a percentage
+
+    if closest_food is None: #if no food we have no data and only send energy over
+        return [0, 0, 0, energy]
+
+    heading = numpy.array(animal.movement_direction) # get the direction and convert it into an numpy array
+    heading_length = numpy.linalg.norm(heading) #get the length of the heading
+    if heading_length > 0: # if its not 0, then just normalize the heading
+        heading = heading / heading_length
+
+    food_offset = numpy.array(closest_food.position - animal.position) # we get the relative position to the player so we can do dot and 2d cross product on them
+
+    hx, hy = heading # unpacking the direction
+    sideways_direction = numpy.array([-hy, hx]) # we need this for turning it 90 degrees so we can get both forward and sideways displacment
+
+    forward = numpy.dot(heading, food_offset) / vision_range #dot product projects the food onto the players heading and tells us how much forward we need to go 
+    sideways = numpy.dot(sideways_direction, food_offset) / vision_range #2d cross product is actually just the dot product but with the original player heading rotated 90 degrees (in this case that is clockwise) so as to get the other offset 
+
+    return [1, float(forward), float(sideways), energy]
+
+def move_from_network(animal, turn_output, speed_output, dt):
+    animal.movement_direction = animal.movement_direction.rotate(turn_output * 120 * dt)
+    #normalization
+    animal.movement_direction = animal.movement_direction / numpy.linalg.norm(animal.movement_direction)
+    animal.speed = (speed_output + 1)/2 * animal.max_speed
+    animal.change_position(animal.movement_direction * animal.speed * dt)
+    animal.change_energy(-ENERGY_DRAIN_PER_SECOND * dt)
+    
+    

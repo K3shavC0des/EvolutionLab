@@ -29,9 +29,9 @@ def layer_output(inputs, weight_list, biases):
         results.append(neuron(inputs=inputs, weights=weights, bias=bias))
     return results
 
-def forward(inputs, weights_layer, biases_by_layer):
+def forward(inputs, weights_layer, biases_layer):
     output = inputs
-    for weights, biases in zip(weights_layer, biases_by_layer):
+    for weights, biases in zip(weights_layer, biases_layer):
         output = layer_output(output, weights, biases)
     return output
 
@@ -57,7 +57,7 @@ wb = create_neural_network([3,5,5,5,5,1])
 results = forward(
     inputs=wb[0],
     weights_layer= wb[1],
-    biases_by_layer=wb[2]
+    biases_layer=wb[2]
 )
 
 print(results)
