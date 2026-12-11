@@ -21,7 +21,8 @@ class Animal:
         radius: int = ANIMAL_RADIUS,
         show_direction: bool = False,
         movement_mode: str = DEFAULT_MOVEMENT_MODE,
-        generation: int = 0
+        generation: int = 0,
+        parent = None
     ):
         self.alive = alive
         self.name = f"Animal {next(Animal._name_numbers)}" if name is None else name
@@ -41,9 +42,12 @@ class Animal:
         self.position = pygame.Vector2(position[0], position[1])
         self.show_direction = show_direction
         self.movement_mode = movement_mode
-        network = create_neural_network([4,3,3,2])
+        network = create_neural_network(NEURAL_NETWORK_DIMENSIONS)
         self.weights = network[1]
         self.biases = network[2]
+        self.generation = generation
+        self.parent = parent
+        self.children = []
         
     
         
@@ -135,7 +139,19 @@ class Animal:
         if self.energy > 100:
             self.energy = 50
             if screen:
-                Animal(position=ANIMAL_SPAWN_POINT, show_direction=SHOW_DIRECTION_ON_START)
+                child = Animal(position=ANIMAL_SPAWN_POINT,
+                       show_direction=SHOW_DIRECTION_ON_START,
+                       generation=self.generation+1,
+                       parent=self)
+                child.weights = [layer.copy() for layer in self.weights]
+                child.biases = [layer.copy() for layer in self.biases]
+
+                for layer in child.weights + child.biases:
+                    for index in range(layer.size):
+                        if random.random() < MUTATION_RATE:
+                            layer.flat[index] += random.gauss(0, MUTATION_STRENGTH)
+
+                self.children.append(child)
 
         if self.energy < 0:
             self.energy = 0
