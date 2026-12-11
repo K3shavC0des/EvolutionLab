@@ -140,3 +140,23 @@ I updated how the simulation selects and follows food and reported that I though
 **Use and verification**
 
 I reported getting my generator and forward pass working. ChatGPT separately verified the generated shapes and outputs, then rechecked a 4 → 3 → 2 network and the Pygame entry point after renaming the modules. The sensor function is my next step.
+
+## 2026-12-10 | Inheritance, mutation, and simulation tuning
+
+**Prompt excerpts**
+
+> ok yeah you just add it please
+
+> please look at ALL of the settings in the settings and mess with all of them and make simulations at like 1000x and then see which ones have the best evolution, as in like closest to the point_at_food function
+
+> ive realized that the neural networks [4, 2] are genuinely the best
+
+**AI assistance**
+
+I added mutation at birth to my simulation. I asked ChatGPT how to do it, then asked it to put the code into `animal.py`. Each newborn copies its parent’s network before its weights and biases can mutate.
+
+ChatGPT reviewed my parent and child code and helped me understand how to copy the parent’s weight and bias arrays independently. At my request, it added periodic food spawning, live simulation speed changes, and a fixed time step to prevent food bursts after slow frames. It ran 40 seeded simulations, including five-minute runs at 1000×, and tuned the settings using survival and food pursuit compared with `point_at_food()`.
+
+**Use and verification**
+
+I wrote and revised the parent, child, and generation code and chose the `[4, 2]` network. ChatGPT verified that the current network returned two outputs and that newborns received independent copies of their parents’ parameters. My architecture choice came after the earlier tuning trials.
