@@ -6,7 +6,7 @@ Evolution Simulation is a Python desktop application that shows how food-seeking
 
 The setup menu lets you adjust the food supply, energy drain, vision radius and mutation chance between runs. A separate graph window shows the number of living animals and how much food is available.
 
-The side-by-side comparison starts at **1:00**. In one run at 200x speed (seed 19), the 24 starting animals reached 2 of 288 targets (0.7%). After 20 simulated minutes, the 25 surviving descendants reached 78 of 300 (26%). Each network was tested separately with the same starting energy and direction, with five seconds to reach food 140 pixels away. The video shows four of the 12 directions tested.
+At **1:00**, the video shows the beginning of the run on the left and the same simulation after 20 simulated minutes on the right. Both clips play at 1x speed.
 
 ## Features
 
