@@ -10,10 +10,9 @@ TOOLBAR_HEIGHT = 62
 HISTORY_SECONDS = 300
 
 PANEL = (23, 38, 34)
-CARD = (30, 49, 43)
-BORDER = (59, 79, 71)
+SETUP_GREEN = (38, 105, 58)
 TEXT = (241, 246, 238)
-WARNING = (255, 206, 133)
+WARNING = (255, 239, 174)
 
 SETUP_FIELDS = (
     ("initial_animal_count", "Starting animals", tuple(range(8, 41, 4)), ""),
@@ -33,16 +32,12 @@ def nearest_step(choices, value):
     return min(range(len(choices)), key=lambda step: abs(choices[step] - value))
 
 
-def run_setup(screen, background, clock, defaults, previous):
+def run_setup(screen, clock, defaults, previous):
     manager = pygame_gui.UIManager(screen.get_size())
     panel = pygame.Rect(0, 0, min(630, screen.get_width() - 24), min(420, screen.get_height() - 24))
     panel.center = screen.get_rect().center
     title_font = pygame.font.Font(None, 36)
     font = pygame.font.Font(None, 22)
-    preview = pygame.transform.smoothscale(background, background.get_rect().fit(screen.get_rect()).size)
-    preview_rect = preview.get_rect(center=screen.get_rect().center)
-    shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-    shade.fill((13, 27, 22, 175))
 
     column_width = (panel.width - 70) // 2
     row_spacing = (panel.height - 183) // 3
@@ -85,11 +80,7 @@ def run_setup(screen, background, clock, defaults, previous):
                     return replace(defaults, **values)
 
         manager.update(frame_dt)
-        screen.fill(PANEL)
-        screen.blit(preview, preview_rect)
-        screen.blit(shade, (0, 0))
-        pygame.draw.rect(screen, PANEL, panel, border_radius=10)
-        pygame.draw.rect(screen, BORDER, panel, width=1, border_radius=10)
+        screen.fill(SETUP_GREEN)
         draw_text(screen, title_font, "Evolution Simulation", (panel.x + 26, panel.y + 21))
         for (_, label, choices, unit), (slider, _, x, y, width) in zip(SETUP_FIELDS, sliders):
             value = choices[slider.get_current_value()]
@@ -99,9 +90,8 @@ def run_setup(screen, background, clock, defaults, previous):
             screen.blit(value_surface, (x + width - value_surface.get_width(), y))
 
         warning_y = panel.bottom - 104
-        pygame.draw.rect(screen, CARD, (panel.x + 26, warning_y, panel.width - 52, 42), border_radius=6)
-        draw_text(screen, font, "Low food or high drain can cause extinction.", (panel.x + 35, warning_y + 5), WARNING)
-        draw_text(screen, font, "High mutation can disrupt steering.", (panel.x + 35, warning_y + 22), WARNING)
+        draw_text(screen, font, "Low food or high drain can cause extinction.", (panel.x + 26, warning_y + 5), WARNING)
+        draw_text(screen, font, "High mutation can disrupt steering.", (panel.x + 26, warning_y + 22), WARNING)
         manager.draw_ui(screen)
         pygame.display.flip()
 

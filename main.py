@@ -169,7 +169,7 @@ def main():
 
     try:
         while True:
-            parameters = run_setup(screen, background, clock, defaults, parameters)
+            parameters = run_setup(screen, clock, defaults, parameters)
             if parameters is None or not run_simulation(screen, background, clock, parameters):
                 break
     finally:
