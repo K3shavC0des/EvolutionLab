@@ -45,3 +45,5 @@ class Food:
 
     def remove(self):
         self.instances.remove(self)
+
+    

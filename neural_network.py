@@ -14,6 +14,9 @@ def tanh(i):
     denom = e ** (i) + e ** (-i)
     return numer/denom
 
+def relu(x):
+    return max(0, x)
+
 def neuron(inputs, weights, bias):
     ## get the weighted_sum
     weighted_sum = w_sum(inputs=inputs, weights=weights, bias=bias)

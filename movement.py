@@ -97,12 +97,12 @@ def get_sensor_inputs(animal, closest_food, vision_range):
 
     return [1, float(forward), float(sideways), energy]
 
-def move_from_network(animal, turn_output, speed_output, dt):
+def move_from_network(animal, turn_output, speed_output, dt, *, energy_drain=ENERGY_DRAIN_PER_SECOND):
     animal.movement_direction = animal.movement_direction.rotate(turn_output * 120 * dt)
     #normalization
     animal.movement_direction = animal.movement_direction / numpy.linalg.norm(animal.movement_direction)
     animal.speed = (speed_output + 1)/2 * animal.max_speed
     animal.change_position(animal.movement_direction * animal.speed * dt)
-    animal.change_energy(-ENERGY_DRAIN_PER_SECOND * dt)
+    animal.change_energy(-energy_drain * dt)
     
     

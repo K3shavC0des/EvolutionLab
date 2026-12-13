@@ -10,6 +10,11 @@ class Animal:
     _name_numbers = count(1)
     _base_image = pygame.image.load(Path(__file__).parent / 'assets' / 'animal.png')
 
+    @classmethod
+    def reset_population(cls):
+        cls.instances.clear()
+        cls._name_numbers = count(1)
+
     def __init__(
         self,
         alive: bool = True,
@@ -133,13 +138,18 @@ class Animal:
         if self.health <= 0:
             self.kill()
 
-    def change_energy(self, amount, screen=None):
+    def change_energy(
+        self, amount, screen=None, *,
+        starting_energy=INITIAL_ANIMAL_ENERGY,
+        mutation_rate=MUTATION_RATE,
+        mutation_strength=MUTATION_STRENGTH,
+    ):
         self.energy += amount
 
         if self.energy > 100:
             self.energy = 50
             if screen:
-                child = Animal(position=ANIMAL_SPAWN_POINT,
+                child = Animal(position=ANIMAL_SPAWN_POINT, energy=starting_energy,
                        show_direction=SHOW_DIRECTION_ON_START,
                        generation=self.generation+1,
                        parent=self)
@@ -148,8 +158,8 @@ class Animal:
 
                 for layer in child.weights + child.biases:
                     for index in range(layer.size):
-                        if random.random() < MUTATION_RATE:
-                            layer.flat[index] += random.gauss(0, MUTATION_STRENGTH)
+                        if random.random() < mutation_rate:
+                            layer.flat[index] += random.gauss(0, mutation_strength)
 
                 self.children.append(child)
 
