@@ -1,6 +1,6 @@
 # Evolution Simulation
 
-[Watch the 88-second demo video](https://github.com/K3shavC0des/EvolutionLab/raw/refs/heads/main/demo.mp4) · [View the video on GitHub](demo.mp4)
+[Watch the 80-second demo video](https://github.com/K3shavC0des/EvolutionLab/raw/refs/heads/main/demo.mp4) · [View the video on GitHub](demo.mp4)
 
 Evolution Simulation is a Python desktop application that shows how food-seeking behavior can change across generations. Each animal uses a neural network to control its speed and direction. Animals that find enough food can reproduce, and their offspring inherit a copy of the network with random changes. Over time, animals that find food more easily can leave more offspring.
 
@@ -88,9 +88,7 @@ The animal moves in the new direction by `speed * dt` pixels. With the default 6
 
 ## Read the graphs and compare runs
 
-**Population** counts living animals. **Food available** counts pieces currently on the map. Both plots sample once per simulated second and show up to the last five minutes of the current run. The plots show when food runs low or the population declines. To check for changes in steering, observe how the animals turn and move toward the food marked by the red lines. Population size alone gives no direct measure of steering accuracy.
-
-For a short demonstration, start with the defaults and open **Graphs**. Increase the speed while the plots fill in. Pause to inspect the direction and target lines, then resume. Use **Setup** to start another run with just one slider changed. For example, compare the default 2.8 food pieces per simulated second with 1.4 at the same elapsed simulated time. Repeat each configuration a few times because the starting networks, food positions and mutations vary.
+**Population** counts living animals. **Food available** counts pieces currently on the map. Both plots sample once per simulated second and show up to the last five minutes of the current run.
 
 ## Lessons Learned
 
